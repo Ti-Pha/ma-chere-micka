@@ -96,7 +96,7 @@ music.volume=.7;
 function setSound(on){soundBtn.setAttribute('aria-pressed',String(on));soundBtn.setAttribute('aria-label',on?'Couper la musique':'Remettre la musique');}
 function playMusic(){music.play().then(()=>setSound(true)).catch(()=>setSound(false));}
 const dust=$('.gate-dust');
-if(!reduced)for(let n=0;n<28;n++){const d=document.createElement('i'),r=Math.random;d.style.cssText=`--x:${r()*100}%;--s:${1.5+r()*2.5}px;--d:${9+r()*10}s;--w:${-r()*14}s;--o:${.25+r()*.55};--dx:${(r()-.5)*120}px`;dust.append(d);}
+if(dust&&!reduced)for(let n=0;n<28;n++){const d=document.createElement('i'),r=Math.random;d.style.cssText=`--x:${r()*100}%;--s:${1.5+r()*2.5}px;--d:${9+r()*10}s;--w:${-r()*14}s;--o:${.25+r()*.55};--dx:${(r()-.5)*120}px`;dust.append(d);}
 $('#gate-open').onclick=e=>{
   playMusic();
   soundBtn.hidden=false;
