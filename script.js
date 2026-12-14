@@ -90,3 +90,21 @@ $('#celebrate').onclick=()=>{
   animation=requestAnimationFrame(frame);
 };
 addEventListener('resize',stopFlowers,{passive:true});
+
+const music=$('#music'),soundBtn=$('#sound-toggle'),gate=$('#gate');
+music.volume=.7;
+function setSound(on){soundBtn.setAttribute('aria-pressed',String(on));soundBtn.setAttribute('aria-label',on?'Couper la musique':'Remettre la musique');}
+function playMusic(){music.play().then(()=>setSound(true)).catch(()=>setSound(false));}
+const dust=$('.gate-dust');
+if(!reduced)for(let n=0;n<28;n++){const d=document.createElement('i'),r=Math.random;d.style.cssText=`--x:${r()*100}%;--s:${1.5+r()*2.5}px;--d:${9+r()*10}s;--w:${-r()*14}s;--o:${.25+r()*.55};--dx:${(r()-.5)*120}px`;dust.append(d);}
+$('#gate-open').onclick=e=>{
+  playMusic();
+  soundBtn.hidden=false;
+  $('#gate-open').disabled=true;
+  if(reduced){gate.hidden=true;document.body.classList.remove('gated');}
+  else{gate.classList.add('out');setTimeout(()=>document.body.classList.remove('gated'),650);setTimeout(()=>{gate.hidden=true},1700);}
+  if(e.detail===0)$('#accueil .button').focus({preventScroll:true});
+};
+soundBtn.onclick=()=>{if(music.paused){if(music.ended)music.currentTime=0;playMusic();}else{music.pause();setSound(false);}};
+music.addEventListener('ended',()=>setSound(false));
+$('#celebrate').addEventListener('click',()=>{if(music.ended){music.currentTime=0;playMusic();}});
